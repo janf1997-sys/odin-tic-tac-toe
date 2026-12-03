@@ -7,12 +7,76 @@
     <link href="style.css" rel="stylesheet" />
     <link
       rel="preload"
-      href="assets/fonts/Roboto-VariableFont_wdth_wght.woff2"
+      href="assets/fonts/Roboto-VariableFont_wdth,wght.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <script src="script.js" defer></script>
   </head>
-  <body></body>
+  <body>
+    <header><h1>Tic Tac Toe</h1></header>
+    <main>
+      <div class="logo-left">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 100 100"
+          width="40%"
+          height="40%"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="12"
+          class="marker-x"
+        >
+          <line x1="22" y1="22" x2="78" y2="78" />
+          <line x1="78" y1="22" x2="22" y2="78" />
+        </svg>
+      </div>
+      <div class="display">
+        <div class="display-box">Enter your names and start the game</div>
+        <button type="button">Start Game</button>
+      </div>
+      <div class="logo-right">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 100 100"
+          width="40%"
+          height="40%"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="12"
+          class="marker-o"
+        >
+          <circle cx="50" cy="50" r="30" />
+        </svg>
+      </div>
+      <div class="player-1">
+        <p class="player-name">Player 1</p>
+        <div class="player-setup">
+          <label for="player-1-input">What's your name?</label>
+          <input type="text" id="player-1-input" autocomplete="off" />
+          <button type="button" id="player-1-submit">Ready</button>
+        </div>
+      </div>
+      <div class="game">
+        <div data-fiel="0"></div>
+        <div data-fiel="1"></div>
+        <div data-fiel="2"></div>
+        <div data-fiel="3"></div>
+        <div data-fiel="4"></div>
+        <div data-fiel="5"></div>
+        <div data-fiel="6"></div>
+        <div data-fiel="7"></div>
+        <div data-fiel="8"></div>
+      </div>
+      <div class="player-2">
+        <div class="player-name">Player 2</div>
+        <div class="player-setup">
+          <label for="player-2-input">What's your name?</label>
+          <input type="text" id="player-2-input" autocomplete="off" />
+          <button type="button" id="player-2-submit">Ready</button>
+        </div>
+      </div>
+    </main>
+  </body>
 </html>
