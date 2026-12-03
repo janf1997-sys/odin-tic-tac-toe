@@ -57,6 +57,7 @@ const gameFlow = (() => {
   };
 
   const playRound = index => {
+    console.log(isGameOver);
     if (isGameOver) {
       return;
     }
@@ -70,6 +71,7 @@ const gameFlow = (() => {
         return 'win';
       } else if (!gameboard.getBoard().includes('')) {
         isGameOver = true;
+
         return 'tie';
       } else {
         switchTurn();
