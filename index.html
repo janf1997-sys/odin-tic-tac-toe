@@ -27,16 +27,15 @@
       <div class="logo-left">
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 100 100"
+          viewBox="0 0 43.75 43.75"
           width="40%"
           height="40%"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="12"
-          class="marker-x"
+          shape-rendering="crispEdges"
         >
-          <line x1="22" y1="22" x2="78" y2="78" />
-          <line x1="78" y1="22" x2="22" y2="78" />
+          <path
+            fill="currentColor"
+            d="M0 43.75L0 31.25L6.25 31.25L6.25 25L12.50 25L12.50 18.75L6.25 18.75L6.25 12.50L0 12.50L0 0L12.50 0L12.50 12.50L18.75 12.50L18.75 18.75L25 18.75L25 12.50L31.25 12.50L31.25 0L43.75 0L43.75 12.50L37.50 12.50L37.50 18.75L31.25 18.75L31.25 25L37.50 25L37.50 31.25L43.75 31.25L43.75 43.75L31.25 43.75L31.25 31.25L25 31.25L25 25L18.75 25L18.75 31.25L12.50 31.25L12.50 43.75L0 43.75Z"
+          />
         </svg>
       </div>
       <div class="display">
@@ -49,23 +48,27 @@
       <div class="logo-right">
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 100 100"
+          viewBox="0 0 43.75 43.75"
           width="40%"
           height="40%"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="12"
           class="marker-o"
+          shape-rendering="crispEdges"
         >
-          <circle cx="50" cy="50" r="30" />
+          <path
+            fill="currentColor"
+            fill-rule="evenodd"
+            d="M6.25 43.75L6.25 37.50L0 37.50L0 6.25L6.25 6.25L6.25 0L37.50 0L37.50 6.25L43.75 6.25L43.75 37.50L37.50 37.50L37.50 43.75L6.25 43.75M12.50 37.50L31.25 37.50L31.25 6.25L12.50 6.25L12.50 37.50Z"
+          />
         </svg>
       </div>
       <div class="player-1">
         <p class="player-name">Player 1</p>
         <div class="player-setup">
-          <label for="player-1-input">What's your name?</label>
+          <label for="player-1-input">Enter your name</label>
           <input type="text" id="player-1-input" autocomplete="off" />
-          <button type="button" id="player-1-submit">Ready</button>
+          <button type="button" id="player-1-submit" class="arcade-btn">
+            Ready
+          </button>
         </div>
       </div>
       <div class="game">
@@ -82,9 +85,11 @@
       <div class="player-2">
         <p class="player-name">Player 2</p>
         <div class="player-setup">
-          <label for="player-2-input">What's your name?</label>
+          <label for="player-2-input">Enter your name</label>
           <input type="text" id="player-2-input" autocomplete="off" />
-          <button type="button" id="player-2-submit">Ready</button>
+          <button type="button" id="player-2-submit" class="arcade-btn">
+            Ready
+          </button>
         </div>
       </div>
     </main>

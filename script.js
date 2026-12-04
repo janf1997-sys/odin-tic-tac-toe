@@ -170,7 +170,7 @@ const displayController = (() => {
       gameDisplay.textContent = "It's a tie!";
     } else if (result === 'ongoing') {
       const nextPlayer = gameFlow.getActivePlayer();
-      gameDisplay.textContent = `${nextPlayer.user} it's your turn`;
+      gameDisplay.textContent = `${nextPlayer.user} it's your turn.`;
     }
   });
 })();
