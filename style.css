@@ -69,6 +69,7 @@ main {
   gap: 32px;
   font-size: 2.5rem;
   font-weight: 500;
+  padding-top: 24px;
 }
 
 .logo-right {
@@ -140,4 +141,41 @@ main {
     rgba(0, 0, 0, 0.35) 50%
   );
   background-size: 100% 4px;
+}
+
+.arcade-btn {
+  font-family: 'Press Start', monospace;
+  font-size: 0.85rem;
+  padding: 0.8rem 1.5rem;
+  color: #050505;
+  background-color: #fbbf24;
+  border: 4px solid #b45309;
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow:
+    0 6px 0 #78350f,
+    0 10px 15px rgba(0, 0, 0, 0.6);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+}
+
+.arcade-btn:hover {
+  background-color: #fcd34d;
+  box-shadow:
+    0 6px 0 #78350f,
+    0 0 15px rgba(251, 191, 36, 0.4);
+}
+
+.arcade-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #78350f,
+    0 4px 6px rgba(0, 0, 0, 0.8);
+}
+
+.hidden {
+  display: none;
 }

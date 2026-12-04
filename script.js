@@ -38,7 +38,13 @@ const gameFlow = (() => {
     activePlayerIndex = 0;
     isGameOver = false;
     gameboard.resetBoard();
-    console.log(`${getActivePlayer().user} it's your turn`);
+  };
+
+  const resetGame = () => {
+    players = [];
+    isGameOver = true;
+    activePlayerIndex = 0;
+    gameboard.resetBoard();
   };
 
   const checkWin = () => {
@@ -53,11 +59,9 @@ const gameFlow = (() => {
 
   const switchTurn = () => {
     activePlayerIndex = activePlayerIndex === 0 ? 1 : 0;
-    console.log(`${getActivePlayer().user} it's your turn`);
   };
 
   const playRound = index => {
-    console.log(isGameOver);
     if (isGameOver) {
       return;
     }
@@ -80,11 +84,12 @@ const gameFlow = (() => {
     }
   };
 
-  return { startGame, getActivePlayer, playRound };
+  return { startGame, getActivePlayer, playRound, resetGame };
 })();
 
 const displayController = (() => {
   const startButton = document.querySelector('#start');
+  const resetButton = document.querySelector('#reset');
   const p1Input = document.querySelector('#player-1-input');
   const p1Button = document.querySelector('#player-1-submit');
   const p2Input = document.querySelector('#player-2-input');
@@ -109,6 +114,8 @@ const displayController = (() => {
     const activePlayer = gameFlow.getActivePlayer();
     if (activePlayer) {
       gameDisplay.textContent = `${activePlayer.user} it's your turn.`;
+    } else {
+      gameDisplay.textContent = 'Enter your names and start the game';
     }
   };
 
@@ -128,6 +135,24 @@ const displayController = (() => {
     gameFlow.startGame(p1Name, p2Name);
     updateScreen();
     startButton.classList.add('hidden');
+    resetButton.classList.remove('hidden');
+    p1Setup.classList.add('hidden');
+    p2Setup.classList.add('hidden');
+  });
+
+  resetButton.addEventListener('click', () => {
+    gameFlow.resetGame();
+    updateScreen();
+    startButton.classList.remove('hidden');
+    resetButton.classList.add('hidden');
+    p1Setup.classList.remove('hidden');
+    p2Setup.classList.remove('hidden');
+    p1Input.value = '';
+    p2Input.value = '';
+    p1Name = 'Player 1';
+    p2Name = 'Player 2';
+    p1NameDisplay.textContent = 'Player 1';
+    p2NameDisplay.textContent = 'Player 2';
   });
 
   playField.addEventListener('click', e => {
@@ -141,10 +166,8 @@ const displayController = (() => {
     if (result === 'win') {
       const winner = gameFlow.getActivePlayer();
       gameDisplay.textContent = `${winner.user} has won!`;
-      startButton.classList.remove('hidden');
     } else if (result === 'tie') {
       gameDisplay.textContent = "It's a tie!";
-      startButton.classList.remove('hidden');
     } else if (result === 'ongoing') {
       const nextPlayer = gameFlow.getActivePlayer();
       gameDisplay.textContent = `${nextPlayer.user} it's your turn`;
